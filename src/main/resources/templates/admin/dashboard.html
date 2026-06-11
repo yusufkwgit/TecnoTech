@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Paneli</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="/admin/dashboard"><i class="fas fa-home"></i> Ana Sayfa</a>
+                </li>
+                <li>
+                    <a href="/admin/users"><i class="fas fa-users"></i> Kullanıcılar</a>
+                </li>
+                <li>
+                    <a href="/admin/products"><i class="fas fa-guitar"></i> Ürünler</a>
+                </li>
+                <li>
+                    <a href="/admin/orders"><i class="fas fa-shopping-basket"></i> Siparişler</a>
+                </li>
+                <li>
+                    <a href="/"><i class="fas fa-store"></i> Siteye Dön</a>
+                </li>
+                <li>
+                    <a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Hoş Geldiniz, <span th:text="${user.username}">Admin</span></h1>
+            </header>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <h3>Toplam Kullanıcı</h3>
+                        <p th:text="${userCount}">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stat-info">
+                        <h3>Toplam Sipariş</h3>
+                        <p th:text="${orderCount}">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-box"></i>
+                    <div class="stat-info">
+                        <h3>Toplam Ürün</h3>
+                        <p th:text="${productCount}">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Son Aktiviteler</h2>
+                <div class="activity-list">
+                    <!-- Aktivite listesi buraya gelecek -->
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html> 

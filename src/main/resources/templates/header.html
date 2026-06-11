@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+    <header th:fragment="header">
+        <nav>
+            <a th:href="@{/}" class="logo">
+                <i class="fas fa-laptop-code"></i>
+                Teknoloji Dünyası
+            </a>
+            <div class="nav-links">
+                <a th:href="@{/}">Ana Sayfa</a>
+                <a th:href="@{/products}">Ürünler</a>
+                <a th:href="@{/blog}">Blog</a>
+                <a th:href="@{/about}">Hakkımızda</a>
+                <a th:href="@{/contact}">İletişim</a>
+            </div>
+            <div class="user-actions">
+                <th:block th:if="${session.user == null}">
+                    <a th:href="@{/user/login}" class="login-btn">Giriş Yap</a>
+                    <a th:href="@{/user/register}" class="register-btn">Kayıt Ol</a>
+                </th:block>
+                <th:block th:if="${session.user != null}">
+                    <span class="welcome-text" th:text="'Hoş geldin, ' + ${session.user.username}"></span>
+                    <a th:href="@{/cart}" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        Sepet
+                    </a>
+                    <a th:href="@{/user/orders}" class="orders-btn">
+                        <i class="fas fa-box"></i>
+                        Siparişlerim
+                    </a>
+                    <a th:href="@{/user/logout}" class="logout-btn">Çıkış Yap</a>
+                </th:block>
+            </div>
+        </nav>
+    </header>
+</body>
+</html> 

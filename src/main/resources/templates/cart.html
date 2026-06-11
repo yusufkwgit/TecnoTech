@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-section {
+            padding: 40px 0;
+            background-color: #f8f9fa;
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-right: 20px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-size: 1.1rem;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            margin: 0 10px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #2980b9;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .continue-shopping:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{header :: header}"></div>
+
+    <main class="container">
+        <section class="cart-section">
+            <div class="cart-container">
+                <h1>Sepetim</h1>
+                
+                <div th:if="${cart != null and !cart.items.empty}">
+                    <div th:each="item : ${cart.items}" class="cart-item">
+                        <img th:src="${item.product.imageUrl}" 
+                             th:alt="${item.product.name}" 
+                             class="cart-item-image">
+                        
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-name" th:text="${item.product.name}">Ürün Adı</h3>
+                            <p class="cart-item-price" th:text="${#numbers.formatCurrency(item.product.price)}">₺0.00</p>
+                        </div>
+
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(this, -1)">-</button>
+                            <input type="number" class="quantity-input" 
+                                   th:value="${item.quantity}"
+                                   th:data-product-id="${item.product.id}"
+                                   min="1" max="99"
+                                   onchange="updateQuantity(this, 0)">
+                            <button class="quantity-btn" onclick="updateQuantity(this, 1)">+</button>
+                        </div>
+
+                        <button class="remove-btn" th:data-product-id="${item.product.id}" onclick="removeFromCart(this)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="cart-total">
+                            Toplam: <span th:text="${#numbers.formatCurrency(cart.totalAmount)}">₺0.00</span>
+                        </div>
+                        <a th:href="@{/checkout}" class="checkout-btn">Ödemeye Geç</a>
+                    </div>
+                </div>
+
+                <div th:if="${cart == null or cart.items.empty}" class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Sepetiniz boş</p>
+                    <a href="/products" class="continue-shopping">Alışverişe Devam Et</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{footer :: footer}"></div>
+
+    <script>
+        function updateQuantity(element, change) {
+            const input = element.classList.contains('quantity-input') ? element : element.parentElement.querySelector('.quantity-input');
+            const productId = input.dataset.productId;
+            let quantity = parseInt(input.value) + change;
+            
+            if (quantity < 1) quantity = 1;
+            if (quantity > 99) quantity = 99;
+            
+            input.value = quantity;
+
+            fetch('/cart/update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `productId=${productId}&quantity=${quantity}`
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    location.reload();
+                }
+            });
+        }
+
+        function removeFromCart(button) {
+            const productId = button.dataset.productId;
+            
+            fetch('/cart/remove', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `productId=${productId}`
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    location.reload();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Onayı - Teknoloji Dünyası</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .checkout-section {
+            padding: 40px 0;
+            flex: 1;
+        }
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .checkout-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .checkout-card h2 {
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            gap: 1.5rem;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-size: 1.1rem;
+            color: #0f172a;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .item-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .item-price-qty {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+        }
+        .item-total {
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #666;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2rem;
+        }
+        .btn-order {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 1rem;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-order:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+        .page-title {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{header :: header}"></div>
+    
+    <section class="checkout-section">
+        <h1 class="page-title">Sipariş Onayı</h1>
+        
+        <div th:if="${error}" class="alert alert-danger" style="max-width: 1200px; margin: 0 auto 1rem;" role="alert">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="checkout-container">
+            <div class="checkout-card">
+                <h2>Sipariş Özeti</h2>
+                <div th:each="item : ${cart.items}" class="cart-item">
+                    <img th:if="${item.product.imageUrl}" th:src="${item.product.imageUrl}" alt="Ürün Resmi">
+                    <div class="item-details">
+                        <div class="item-name" th:text="${item.product.name}"></div>
+                        <div class="item-desc" th:text="${item.product.description}"></div>
+                        <div class="item-price-qty">
+                            <span class="item-qty">Adet: <span th:text="${item.quantity}"></span></span>
+                            <span class="item-total" th:text="${#numbers.formatDecimal(item.product.price * item.quantity, 1, 2) + ' TL'}"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-card" style="height: fit-content;">
+                <h2>Sipariş Toplamı</h2>
+                <div class="summary-row">
+                    <span>Ara Toplam:</span>
+                    <span th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 2) + ' TL'}"></span>
+                </div>
+                <div class="summary-total">
+                    <span>Toplam:</span>
+                    <span th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 2) + ' TL'}"></span>
+                </div>
+                <form th:action="@{/checkout/process}" method="post">
+                    <button type="submit" class="btn-order">
+                        <i class="fas fa-check-circle"></i> Siparişi Tamamla
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{footer :: footer}"></div>
+</body>
+</html> 

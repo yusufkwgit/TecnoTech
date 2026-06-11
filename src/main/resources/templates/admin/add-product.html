@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Ürün Ekle - Admin Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Paneli</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="/admin/dashboard"><i class="fas fa-home"></i> Ana Sayfa</a>
+                </li>
+                <li>
+                    <a href="/admin/users"><i class="fas fa-users"></i> Kullanıcılar</a>
+                </li>
+                <li class="active">
+                    <a href="/admin/products"><i class="fas fa-guitar"></i> Ürünler</a>
+                </li>
+                <li>
+                    <a href="/"><i class="fas fa-store"></i> Siteye Dön</a>
+                </li>
+                <li>
+                    <a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Yeni Ürün Ekle</h1>
+            </header>
+
+            <div class="content-section">
+                <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <form th:action="@{/admin/products/add}" method="post" class="edit-form">
+                    <div class="form-group">
+                        <label for="name">Ürün Adı:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Açıklama:</label>
+                        <textarea id="description" name="description" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Fiyat:</label>
+                        <input type="number" id="price" name="price" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock">Stok:</label>
+                        <input type="number" id="stock" name="stock" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Kategori:</label>
+                        <select id="category" name="category" required>
+                            <option value="Bilgisayar">Bilgisayar</option>
+                            <option value="Telefon">Telefon</option>
+                            <option value="Kulaklık">Kulaklık</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Aksesuar">Aksesuar</option>
+                            <option value="Monitör">Monitör</option>
+                            <option value="Akıllı Saat">Akıllı Saat</option>
+                            <option value="Konsol">Konsol</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageUrl">Fotoğraf:</label>
+                        <input type="text" id="imageUrl" name="imageUrl" required
+                               placeholder="Örn: laptop.jpg, iphone.jpeg">
+                        <small>Not: Fotoğraf dosyası /images/products/ klasöründe olmalıdır.</small>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn-save">Kaydet</button>
+                        <a href="/admin/products" class="btn-cancel">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html> 

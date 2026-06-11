@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Tamamlandı - Teknoloji Dünyası</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .success-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .success-card {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .success-icon {
+            font-size: 5rem;
+            color: #10b981; /* Modern Emerald Green */
+            margin-bottom: 1.5rem;
+        }
+        .success-card h2 {
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .success-card p {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        .order-number {
+            background-color: #f8f9fa;
+            color: #0f172a;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: 2px dashed #cbd5e1;
+        }
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        .btn-home:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{header :: header}"></div>
+
+    <section class="success-section">
+        <div class="success-card">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>Siparişiniz Başarıyla Tamamlandı!</h2>
+            <p>Siparişiniz alındı ve en kısa sürede işleme alınacaktır.</p>
+            
+            <div th:if="${orderNumber}" class="order-number">
+                Sipariş Numarası: <span th:text="${orderNumber}"></span>
+            </div>
+            
+            <p>Siparişinizle ilgili detayları e-posta adresinize gönderdik.</p>
+            
+            <a th:href="@{/}" class="btn-home">
+                <i class="fas fa-home"></i> Ana Sayfaya Dön
+            </a>
+        </div>
+    </section>
+
+    <div th:replace="~{footer :: footer}"></div>
+</body>
+</html>

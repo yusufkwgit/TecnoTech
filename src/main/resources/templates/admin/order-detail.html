@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş Detayı - Admin Paneli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Paneli</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="/admin/dashboard"><i class="fas fa-home"></i> Ana Sayfa</a>
+                </li>
+                <li>
+                    <a href="/admin/users"><i class="fas fa-users"></i> Kullanıcılar</a>
+                </li>
+                <li>
+                    <a href="/admin/products"><i class="fas fa-guitar"></i> Ürünler</a>
+                </li>
+                <li class="active">
+                    <a href="/admin/orders"><i class="fas fa-shopping-basket"></i> Siparişler</a>
+                </li>
+                <li>
+                    <a href="/"><i class="fas fa-store"></i> Siteye Dön</a>
+                </li>
+                <li>
+                    <a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>
+                </li>
+            </ul>
+        </nav>
+        <main class="admin-content">
+            <h1>Sipariş Detayı</h1>
+            <div class="content-section">
+                <div class="order-info">
+                    <p><strong>Sipariş ID:</strong> <span th:text="${order.id}"></span></p>
+                    <p><strong>Kullanıcı:</strong> <span th:text="${order.user != null ? order.user.username : ''}"></span></p>
+                    <p><strong>Tarih:</strong> <span th:text="${#temporals.format(order.orderDate, 'dd.MM.yyyy HH:mm')}"></span></p>
+                    <p><strong>Tutar:</strong> <span th:text="${order.totalAmount}"></span></p>
+                    <p><strong>Durum:</strong> <span th:text="${order.status}"></span></p>
+                </div>
+                <div class="table-container mt-4">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ürün</th>
+                                <th>Adet</th>
+                                <th>Birim Fiyat</th>
+                                <th>Toplam</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${order.items}">
+                                <td th:text="${item.product != null ? item.product.name : ''}"></td>
+                                <td th:text="${item.quantity}"></td>
+                                <td th:text="${item.price}"></td>
+                                <td th:text="${item.price * item.quantity}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="form-actions mt-4">
+                    <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post" style="display:inline-block;">
+                        <label for="status">Sipariş Durumu:</label>
+                        <select id="status" name="status">
+                            <option value="PENDING" th:selected="${order.status == 'PENDING'}">Beklemede</option>
+                            <option value="COMPLETED" th:selected="${order.status == 'COMPLETED'}">Tamamlandı</option>
+                            <option value="CANCELLED" th:selected="${order.status == 'CANCELLED'}">İptal Edildi</option>
+                        </select>
+                        <button type="submit" class="btn-save">Durumu Kaydet</button>
+                    </form>
+                    <a href="/admin/orders" class="btn-cancel">Geri Dön</a>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html> 

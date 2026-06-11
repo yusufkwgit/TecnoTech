@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Yönetimi - Admin Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Paneli</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="/admin/dashboard"><i class="fas fa-home"></i> Ana Sayfa</a>
+                </li>
+                <li>
+                    <a href="/admin/users"><i class="fas fa-users"></i> Kullanıcılar</a>
+                </li>
+                <li class="active">
+                    <a href="/admin/products"><i class="fas fa-guitar"></i> Ürünler</a>
+                </li>
+                <li>
+                    <a href="/admin/orders"><i class="fas fa-shopping-basket"></i> Siparişler</a>
+                </li>
+                <li>
+                    <a href="/"><i class="fas fa-store"></i> Siteye Dön</a>
+                </li>
+                <li>
+                    <a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Ürün Yönetimi</h1>
+                <a href="/admin/products/add" class="btn-add">
+                    <i class="fas fa-plus"></i> Yeni Ürün Ekle
+                </a>
+            </header>
+
+            <div class="content-section">
+                <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Resim</th>
+                                <th>Ürün Adı</th>
+                                <th>Kategori</th>
+                                <th>Fiyat</th>
+                                <th>Stok</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="product : ${products}">
+                                <td th:text="${product.id}"></td>
+                                <td>
+                                    <img th:src="${product.imageUrl}" th:alt="${product.name}" class="product-thumbnail">
+                                </td>
+                                <td th:text="${product.name}"></td>
+                                <td th:text="${product.category}"></td>
+                                <td th:text="${#numbers.formatCurrency(product.price)}"></td>
+                                <td th:text="${product.stock}"></td>
+                                <td class="actions">
+                                    <a th:href="@{/admin/products/edit/{id}(id=${product.id})}" class="btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form th:action="@{/admin/products/delete/{id}(id=${product.id})}" method="post" class="delete-form">
+                                        <button type="submit" class="btn-delete" onclick="return confirm('Bu ürünü silmek istediğinizden emin misiniz?')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html> 
